@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h2>Query Result</h2>
+
+  <p><strong>Database file:</strong> {{ db_file }}</p>
+  <p><strong>Prompt:</strong></p>
+  <pre>{{ prompt }}</pre>
+
+  {% if error %}
+    <p class="error">Error: {{ error }}</p>
+  {% else %}
+    <h3>Generated SQL:</h3>
+    <pre>{{ query_sql }}</pre>
+
+    {% if rows and columns %}
+      <h3>Resultset:</h3>
+      <table>
+        <thead>
+          <tr>
+            {% for col in columns %}
+              <th>{{ col }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              {% for cell in row %}
+                <td>{{ cell }}</td>
+              {% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No rows returned.</p>
+    {% endif %}
+  {% endif %}
+
+  <p><a href="/">Back to Home</a></p>
+</section>
+{% endblock %}

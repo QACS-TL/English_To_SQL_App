@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h2>Schema Creation Result</h2>
+
+  <p><strong>Description:</strong></p>
+  <pre>{{ description }}</pre>
+
+  {% if error %}
+    <p class="error">Error: {{ error }}</p>
+  {% else %}
+    <p><strong>Database file:</strong> {{ db_file }}</p>
+    <h3>Generated DDL SQL:</h3>
+    <pre>{{ schema_sql }}</pre>
+  {% endif %}
+
+  <p><a href="/">Back to Home</a></p>
+</section>
+{% endblock %}

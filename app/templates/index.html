@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="panel">
+  <h2>Create Database Schema</h2>
+  <form action="/schema" method="post">
+    <label for="description">Describe your database in plain English:</label><br>
+    <textarea id="description" name="description" rows="6" cols="60"
+      placeholder="Example: Create a database for a library with a table books having fields title (text), author (text), year (integer)."></textarea><br><br>
+    <button type="submit">Generate & Create DB</button>
+  </form>
+  <p><strong>Current DB file:</strong> {{ db_file }}</p>
+</section>
+
+<section class="panel">
+  <h2>Run Query</h2>
+  <form action="/query" method="post">
+    <label for="prompt">Describe your desired resultset in plain English:</label><br>
+    <textarea id="prompt" name="prompt" rows="6" cols="60"
+      placeholder="Example: Show all books written after 2010, ordered by year descending."></textarea><br><br>
+    <button type="submit">Run Query</button>
+  </form>
+</section>
+{% endblock %}
