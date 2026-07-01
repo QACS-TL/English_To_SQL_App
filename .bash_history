@@ -16,3 +16,4 @@ git remote add origin https://github.com/QACS-TL/English_To_SQL.git
 git remote add origin https://github.com/QACS-TL/English_To_SQL_AIApp.git
 git config --global user.name "QACS-TL"
 git config --global user.email "PBehague@qa.com"
+git config pull.rebase false
